@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aku Hebat dengan Caraku Sendiri - Mengenal Potensi Diri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka untuk font anak-anak yang ramah -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti untuk selebrasi -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #f0fdf4; /* Light pastel green background */
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        .custom-shadow {
+            box-shadow: 0 8px 0px 0px #e2e8f0;
+        }
+        .card-shadow-blue {
+            box-shadow: 0 8px 0px 0px #bfdbfe;
+        }
+        .card-shadow-green {
+            box-shadow: 0 8px 0px 0px #bbf7d0;
+        }
+        .card-shadow-yellow {
+            box-shadow: 0 8px 0px 0px #fef08a;
+        }
+        .card-shadow-pink {
+            box-shadow: 0 8px 0px 0px #fbcfe8;
+        }
+        .card-shadow-purple {
+            box-shadow: 0 8px 0px 0px #e9d5ff;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b-4 border-emerald-200 py-3 px-4 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">👑</span>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-emerald-600 leading-none">Aku Hebat!</h1>
+                    <span class="text-xs text-slate-400 font-medium">Mengenal Potensi Diri</span>
+                </div>
+            </div>
+            <!-- Progress Bar / Tahapan Pembelajaran -->
+            <div class="hidden md:flex items-center gap-1 bg-slate-100 p-1.5 rounded-full text-xs font-semibold">
+                <button onclick="changeSection('home')" id="nav-home" class="px-3 py-1.5 rounded-full transition-all bg-emerald-500 text-white">Mulai</button>
+                <span class="text-slate-300">➔</span>
+                <button onclick="changeSection('icebreaker')" id="nav-icebreaker" class="px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200">1. Lagu Hebat</button>
+                <span class="text-slate-300">➔</span>
+                <button onclick="changeSection('corners')" id="nav-corners" class="px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200">2. Sudut Minat</button>
+                <span class="text-slate-300">➔</span>
+                <button onclick="changeSection('emotions')" id="nav-emotions" class="px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200">3. Emosiku</button>
+                <span class="text-slate-300">➔</span>
+                <button onclick="changeSection('skills')" id="nav-skills" class="px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200">4. Aku Bisa</button>
+                <span class="text-slate-300">➔</span>
+                <button onclick="changeSection('crown')" id="nav-crown" class="px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200">5. Mahkota</button>
+            </div>
+            <!-- Sound On/Off -->
+            <button onclick="toggleAudio()" id="audio-toggle" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-700 p-2.5 rounded-full transition-all flex items-center justify-center" title="Aktifkan Suara">
+                <span id="audio-icon" class="text-xl">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-4xl w-full mx-auto p-4 md:p-6 flex-grow flex flex-col justify-center">
+
+        <!-- SECTION: HOME -->
+        <section id="sec-home" class="section-panel active-section flex flex-col items-center text-center py-6 animate-fade-in">
+            <!-- Faceless Child SVG Illustration wearing a crown -->
+            <div class="w-48 h-48 mb-6 relative">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                    <!-- Background Sunburst -->
+                    <circle cx="100" cy="100" r="80" fill="#fef08a" opacity="0.6"/>
+                    <!-- Crown -->
+                    <path d="M70,55 L85,35 L100,50 L115,35 L130,55 Z" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+                    <circle cx="85" cy="35" r="3" fill="#ef4444"/>
+                    <circle cx="100" cy="50" r="3" fill="#3b82f6"/>
+                    <circle cx="115" cy="35" r="3" fill="#10b981"/>
+                    <!-- Hair -->
+                    <path d="M60,110 C50,80 150,80 140,110 C145,100 145,80 125,70 C110,65 90,65 75,70 C55,80 55,100 60,110 Z" fill="#7c2d12"/>
+                    <!-- Neck -->
+                    <rect x="93" y="125" width="14" height="20" fill="#fed7aa"/>
+                    <!-- Face (No eyes, mouth or nose as requested) -->
+                    <circle cx="100" cy="100" r="35" fill="#fde047"/>
+                    <!-- Ears -->
+                    <circle cx="62" cy="100" r="8" fill="#fde047"/>
+                    <circle cx="138" cy="100" r="8" fill="#fde047"/>
+                    <!-- Shirt -->
+                    <path d="M65,145 C65,135 135,135 135,145 L150,180 L50,180 Z" fill="#10b981"/>
+                    <!-- Collar -->
+                    <path d="M90,145 C95,152 105,152 110,145 Z" fill="#fed7aa"/>
+                    <!-- Ribbon / Medal -->
+                    <path d="M95,150 L105,150 L100,165 Z" fill="#3b82f6"/>
+                    <circle cx="100" cy="168" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <h2 class="text-3xl md:text-5xl font-extrabold text-emerald-600 mb-2 tracking-wide">Aku Hebat!</h2>
+            <p class="text-xl md:text-2xl font-semibold text-slate-600 mb-4">dengan Caraku Sendiri</p>
+            
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 max-w-lg mb-8 shadow-sm">
+                <p class="text-sm md:text-base text-amber-900 leading-relaxed">
+                    Halo teman-teman! Selamat datang di petualangan seru untuk mengenal keunikan dirimu. Setiap anak di dunia ini diciptakan istimewa, luar biasa, dan memiliki kekuatan hebat yang berbeda! Yuk, temukan kekuatanmu sekarang!
+                </p>
+            </div>
+
+            <button onclick="startAdventure()" class="btn-bounce bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xl px-8 py-4 rounded-2xl custom-shadow transition-all duration-150 border-2 border-amber-300 flex items-center gap-3">
+                <span>Mulai Petualangan!</span>
+                <span class="text-2xl">🚀</span>
+            </button>
+        </section>
+
+        <!-- SECTION: ICE BREAKER -->
+        <section id="sec-icebreaker" class="section-panel hidden flex-col items-center py-4 animate-fade-in">
+            <span class="bg-pink-100 text-pink-700 font-bold px-4 py-1.5 rounded-full text-sm mb-2">Ice Breaking</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-pink-600 mb-1 text-center">Ayo Bernyanyi & Bergerak! 🎵</h2>
+            <p class="text-slate-500 text-center mb-6 text-sm md:text-base">Putar musiknya dan ikuti gerakan cerianya bersama guru atau teman-temanmu!</p>
+
+            <div class="grid md:grid-cols-2 gap-6 w-full max-w-3xl items-center">
+                <!-- Interactive Song Player Box -->
+                <div class="bg-white border-4 border-pink-200 rounded-3xl p-6 shadow-md flex flex-col items-center">
+                    <div class="w-32 h-32 mb-4 bg-pink-50 rounded-full flex items-center justify-center relative">
+                        <span id="music-note-anim" class="text-5xl animate-bounce">🎶</span>
+                        <!-- Rotating record effect -->
+                        <div id="record-ring" class="absolute inset-0 border-4 border-dashed border-pink-400 rounded-full animate-[spin_10s_linear_infinite] opacity-50 hidden"></div>
+                    </div>
+                    
+                    <h3 class="font-bold text-xl text-slate-800 mb-1 text-center" id="song-title">Lagu "Aku Hebat"</h3>
+                    <p class="text-xs text-slate-400 mb-4">Nada Lagu: "Satu-Satu Aku Sayang Ibu"</p>
+
+                    <!-- Player Controls -->
+                    <div class="flex gap-4 mb-4">
+                        <button onclick="playSong()" id="btn-play-song" class="btn-bounce bg-pink-500 hover:bg-pink-600 text-white font-bold p-4 rounded-full shadow-lg border-b-4 border-pink-700 transition-all">
+                            <span id="play-song-icon" class="text-2xl">▶️ Putar Nada</span>
+                        </button>
+                        <button onclick="stopSong()" id="btn-stop-song" class="btn-bounce bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold p-4 rounded-full transition-all hidden">
+                            <span class="text-lg">⏹️ Berhenti</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 text-center italic">Ketuk "Putar Nada" untuk mendengarkan alunan instrumen piano interaktif!</p>
+                </div>
+
+                <!-- Lyrics Guide with Interactive Dance Actions -->
+                <div class="bg-pink-50 border-2 border-pink-200 rounded-3xl p-6 card-shadow-pink">
+                    <h4 class="font-bold text-lg text-pink-800 mb-3 border-b-2 border-pink-200 pb-1 flex items-center gap-2">
+                        <span>📖 Lirik & Gerakan</span>
+                    </h4>
+                    
+                    <div class="space-y-4 text-sm md:text-base text-slate-700">
+                        <div class="p-2.5 rounded-xl bg-white hover:bg-pink-100 transition-all cursor-pointer border border-pink-100 flex items-start gap-3" onclick="triggerActionEffect('clap')">
+                            <span class="text-xl">👏</span>
+                            <div>
+                                <p class="font-bold text-pink-600">Satu satu, aku anak hebat</p>
+                                <p class="text-xs text-slate-500">Aksi: Bertepuk tangan gembira!</p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-white hover:bg-pink-100 transition-all cursor-pointer border border-pink-100 flex items-start gap-3" onclick="triggerActionEffect('jump')">
+                            <span class="text-xl">🤸</span>
+                            <div>
+                                <p class="font-bold text-pink-600">Dua dua, ku punya talenta</p>
+                                <p class="text-xs text-slate-500">Aksi: Melompat kecil di tempat!</p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-white hover:bg-pink-100 transition-all cursor-pointer border border-pink-100 flex items-start gap-3" onclick="triggerActionEffect('smile')">
+                            <span class="text-xl">😊</span>
+                            <div>
+                                <p class="font-bold text-pink-600">Tiga tiga, hargai temanku</p>
+                                <p class="text-xs text-slate-500">Aksi: Merentangkan tangan & tersenyum!</p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-white hover:bg-pink-100 transition-all cursor-pointer border border-pink-100 flex items-start gap-3" onclick="triggerActionEffect('cheer')">
+                            <span class="text-xl">👑</span>
+                            <div>
+                                <p class="font-bold text-pink-600">Satu dua tiga, aku pasti bisa!</p>
+                                <p class="text-xs text-slate-500">Aksi: Berteriak "Yeeay!" sambil berpose hebat!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Navigation -->
+            <div class="mt-8 flex justify-end w-full max-w-3xl">
+                <button onclick="changeSection('corners')" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2 shadow-md">
+                    <span>Lanjut ke Aktivitas 1</span>
+                    <span class="text-lg">➔</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: MY FAVORITE CORNERS -->
+        <section id="sec-corners" class="section-panel hidden flex-col items-center py-4 animate-fade-in">
+            <span class="bg-blue-100 text-blue-700 font-bold px-4 py-1.5 rounded-full text-sm mb-2">Aktivitas 1</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-blue-600 mb-1 text-center">My Favorite Corners 🗺️</h2>
+            <p class="text-slate-500 text-center mb-6 text-sm md:text-base">Pilihlah sudut aktivitas yang paling kamu sukai di bawah ini untuk melihat bakat minatmu!</p>
+
+            <!-- Grid of Corners -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 w-full mb-8">
+                <!-- Corner 1: Membaca -->
+                <button onclick="selectCorner('membaca')" id="corner-membaca" class="btn-bounce bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center">
+                    <span class="text-4xl mb-3">📚</span>
+                    <h3 class="font-bold text-sm md:text-base text-slate-700">Membaca</h3>
+                    <span class="text-xs text-slate-400 mt-1">Suka cerita & ilmu</span>
+                </button>
+
+                <!-- Corner 2: Olahraga -->
+                <button onclick="selectCorner('olahraga')" id="corner-olahraga" class="btn-bounce bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center">
+                    <span class="text-4xl mb-3">⚽</span>
+                    <h3 class="font-bold text-sm md:text-base text-slate-700">Olahraga</h3>
+                    <span class="text-xs text-slate-400 mt-1">Suka aktif bergerak</span>
+                </button>
+
+                <!-- Corner 3: Menggambar -->
+                <button onclick="selectCorner('menggambar')" id="corner-menggambar" class="btn-bounce bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center">
+                    <span class="text-4xl mb-3">🎨</span>
+                    <h3 class="font-bold text-sm md:text-base text-slate-700">Menggambar</h3>
+                    <span class="text-xs text-slate-400 mt-1">Suka kreasi warna</span>
+                </button>
+
+                <!-- Corner 4: Musik -->
+                <button onclick="selectCorner('musik')" id="corner-musik" class="btn-bounce bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center">
+                    <span class="text-4xl mb-3">🎵</span>
+                    <h3 class="font-bold text-sm md:text-base text-slate-700">Musik</h3>
+                    <span class="text-xs text-slate-400 mt-1">Suka nada & lagu</span>
+                </button>
+
+                <!-- Corner 5: Bermain -->
+                <button onclick="selectCorner('bermain')" id="corner-bermain" class="btn-bounce col-span-2 md:col-span-1 bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center">
+                    <span class="text-4xl mb-3">🧩</span>
+                    <h3 class="font-bold text-sm md:text-base text-slate-700">Bermain</h3>
+                    <span class="text-xs text-slate-400 mt-1">Suka teka-teki & Lego</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Detail Box for Selected Corner -->
+            <div id="corner-detail-box" class="w-full max-w-2xl bg-blue-50 border-2 border-blue-200 rounded-3xl p-6 hidden animate-fade-in card-shadow-blue">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <!-- Faceless character doing the hobby -->
+                    <div class="w-32 h-32 flex-shrink-0" id="corner-character-svg">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-extrabold text-xl text-blue-900 mb-1" id="corner-detail-title">Nama Sudut</h4>
+                        <p class="text-sm text-blue-800 leading-relaxed mb-4" id="corner-detail-desc">Deskripsi sudut...</p>
+                        
+                        <!-- Mini Interactive Story Maker -->
+                        <div class="bg-white p-4 rounded-xl border border-blue-100">
+                            <label class="block text-xs font-bold text-blue-700 mb-2 uppercase tracking-wide">Tulis/Ceritakan pengalamanmu:</label>
+                            <textarea id="corner-user-story" rows="2" placeholder="Aku sangat suka ini karena..." class="w-full text-sm p-3 rounded-xl border-2 border-slate-200 focus:border-blue-400 focus:outline-none resize-none" oninput="saveCornerStory()"></textarea>
+                            <p class="text-xs text-slate-400 mt-1">Bisa juga diceritakan langsung ke guru dan teman di sebelahmu!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-8 flex justify-between w-full max-w-3xl">
+                <button onclick="changeSection('icebreaker')" class="btn-bounce bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <span class="text-lg">⬅</span>
+                    <span>Kembali</span>
+                </button>
+                <button onclick="changeSection('emotions')" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2 shadow-md">
+                    <span>Lanjut ke Aktivitas 2</span>
+                    <span class="text-lg">➔</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: EMOTION WALK -->
+        <section id="sec-emotions" class="section-panel hidden flex-col items-center py-4 animate-fade-in">
+            <span class="bg-amber-100 text-amber-700 font-bold px-4 py-1.5 rounded-full text-sm mb-2">Aktivitas 2</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-amber-600 mb-1 text-center">Emotion Walk 🎭</h2>
+            <p class="text-slate-500 text-center mb-6 text-sm md:text-base">Mengenal perasaan dalam diri kita. Ketuk kartu emosi untuk melihat maknanya!</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl mb-8">
+                <!-- Senang Card -->
+                <button onclick="selectEmotion('senang')" id="card-senang" class="btn-bounce bg-white border-4 border-slate-200 rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-sm">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-4xl">😊</span>
+                    </div>
+                    <span class="font-extrabold text-base text-slate-700">Senang</span>
+                </button>
+
+                <!-- Sedih Card -->
+                <button onclick="selectEmotion('sedih')" id="card-sedih" class="btn-bounce bg-white border-4 border-slate-200 rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-sm">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-4xl">😢</span>
+                    </div>
+                    <span class="font-extrabold text-base text-slate-700">Sedih</span>
+                </button>
+
+                <!-- Marah Card -->
+                <button onclick="selectEmotion('marah')" id="card-marah" class="btn-bounce bg-white border-4 border-slate-200 rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-sm">
+                    <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-4xl">😡</span>
+                    </div>
+                    <span class="font-extrabold text-base text-slate-700">Marah</span>
+                </button>
+
+                <!-- Terkejut Card -->
+                <button onclick="selectEmotion('terkejut')" id="card-terkejut" class="btn-bounce bg-white border-4 border-slate-200 rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-sm">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-4xl">😲</span>
+                    </div>
+                    <span class="font-extrabold text-base text-slate-700">Terkejut</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Interactive Emotion Board -->
+            <div id="emotion-interaction-board" class="w-full max-w-2xl bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 hidden animate-fade-in card-shadow-yellow text-center">
+                <h3 class="font-extrabold text-2xl text-amber-800 mb-2 flex items-center justify-center gap-2">
+                    <span id="emotion-emoji">😊</span>
+                    <span id="emotion-title">Emosiku</span>
+                </h3>
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed mb-6 max-w-lg mx-auto" id="emotion-desc">Deskripsi perasaan...</p>
+
+                <!-- Interactive Mini-Game: Kapan Kamu Merasakannya? -->
+                <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-inner max-w-lg mx-auto">
+                    <span class="text-xs font-bold text-amber-600 block mb-2 uppercase tracking-wide">💭 Tantangan Cerita</span>
+                    <p class="font-semibold text-slate-700 mb-4" id="emotion-prompt">Ceritakan, kapan kamu merasa senang?</p>
+                    
+                    <!-- Quick-tap responses for TK / SD -->
+                    <div class="grid grid-cols-2 gap-2 text-xs md:text-sm" id="emotion-quick-options">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-8 flex justify-between w-full max-w-3xl">
+                <button onclick="changeSection('corners')" class="btn-bounce bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <span class="text-lg">⬅</span>
+                    <span>Kembali</span>
+                </button>
+                <button onclick="changeSection('skills')" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2 shadow-md">
+                    <span>Lanjut ke Aktivitas 3</span>
+                    <span class="text-lg">➔</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: AKU BISA! -->
+        <section id="sec-skills" class="section-panel hidden flex-col items-center py-4 animate-fade-in">
+            <span class="bg-purple-100 text-purple-700 font-bold px-4 py-1.5 rounded-full text-sm mb-2">Aktivitas 3</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-purple-600 mb-1 text-center">Pameran "Aku Bisa!" 🌟</h2>
+            <p class="text-slate-500 text-center mb-6 text-sm md:text-base">Setiap anak hebat memiliki keterampilan unik. Pilih keahlian hebatmu dan beri tepuk tangan meriah!</p>
+
+            <div class="grid md:grid-cols-2 gap-6 w-full max-w-3xl">
+                <!-- Skill Selector -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-lg text-slate-700 mb-2">Pilih yang paling menggambarkan dirimu:</h3>
+                    
+                    <button onclick="selectSkill('sing')" id="btn-skill-sing" class="btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left">
+                        <span class="text-3xl p-2 bg-purple-50 rounded-xl">🎤</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Aku jago bernyanyi / bersenandung!</h4>
+                            <p class="text-xs text-slate-400">Aku suka bersuara indah dan menghibur.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectSkill('draw')" id="btn-skill-draw" class="btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left">
+                        <span class="text-3xl p-2 bg-purple-50 rounded-xl">🖌️</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Aku jago menggambar / mewarnai!</h4>
+                            <p class="text-xs text-slate-400">Aku suka berimajinasi dengan kertas kosong.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectSkill('math')" id="btn-skill-math" class="btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left">
+                        <span class="text-3xl p-2 bg-purple-50 rounded-xl">🧮</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Aku jago berhitung / menyusun puzzle!</h4>
+                            <p class="text-xs text-slate-400">Aku suka memecahkan teka-teki logika.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectSkill('jump')" id="btn-skill-jump" class="btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left">
+                        <span class="text-3xl p-2 bg-purple-50 rounded-xl">🤸</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Aku jago melompat / berlari gesit!</h4>
+                            <p class="text-xs text-slate-400">Tubuhku lincah dan berenergi tinggi.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="selectSkill('story')" id="btn-skill-story" class="btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left">
+                        <span class="text-3xl p-2 bg-purple-50 rounded-xl">🗣️</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm md:text-base">Aku jago bercerita / banyak ide!</h4>
+                            <p class="text-xs text-slate-400">Aku suka berbagi kisah seru ke teman.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Showcase Canvas / Interactive Clap Zone -->
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-3xl p-6 card-shadow-purple flex flex-col items-center justify-between min-h-[350px]">
+                    <div class="text-center w-full">
+                        <span class="text-xs font-bold text-purple-700 block mb-2 uppercase tracking-wide">🎖️ Papan Apresiasi Hebat</span>
+                        
+                        <!-- Dynamically rendering faceless illustration showing chosen talent -->
+                        <div class="w-36 h-36 mx-auto my-3" id="skill-showcase-svg">
+                            <!-- SVG injected based on selection -->
+                        </div>
+                        
+                        <h4 class="font-extrabold text-xl text-purple-900 mb-1" id="skill-showcase-title">Pilih Bakatmu!</h4>
+                        <p class="text-xs md:text-sm text-slate-500" id="skill-showcase-desc">Pilih salah satu tombol kemampuan di samping kiri terlebih dahulu.</p>
+                    </div>
+
+                    <!-- Interactive Applause Button -->
+                    <div class="w-full mt-4">
+                        <button onclick="triggerApplause()" id="btn-applause" class="btn-bounce w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold py-3.5 px-6 rounded-2xl border-2 border-amber-300 shadow-md flex items-center justify-center gap-2" disabled>
+                            <span>👏 Berikan Tepuk Apresiasi!</span>
+                        </button>
+                        <div class="flex justify-center gap-1 mt-2 text-amber-600 font-bold text-xs" id="applause-counter-container">
+                            <span>Sudah diapresiasi:</span>
+                            <span id="applause-count">0</span>
+                            <span>kali!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-8 flex justify-between w-full max-w-3xl">
+                <button onclick="changeSection('emotions')" class="btn-bounce bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <span class="text-lg">⬅</span>
+                    <span>Kembali</span>
+                </button>
+                <button onclick="changeSection('crown')" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2 shadow-md">
+                    <span>Lanjut ke Penutup (Mahkota)</span>
+                    <span class="text-lg">➔</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: CROWN MAKER -->
+        <section id="sec-crown" class="section-panel hidden flex-col items-center py-4 animate-fade-in">
+            <span class="bg-emerald-100 text-emerald-700 font-bold px-4 py-1.5 rounded-full text-sm mb-2">Penutup</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-emerald-600 mb-1 text-center">Mahkota "Aku Hebat" 👑</h2>
+            <p class="text-slate-500 text-center mb-6 text-sm md:text-base">Mari buat dan hias mahkota prestasimu sendiri sebagai bukti bahwa kamu luar biasa!</p>
+
+            <div class="grid md:grid-cols-2 gap-6 w-full max-w-3xl">
+                <!-- Customization Panel -->
+                <div class="bg-white border-4 border-emerald-200 rounded-3xl p-6 shadow-md space-y-5">
+                    <h3 class="font-bold text-lg text-slate-800 border-b border-slate-100 pb-2">Hias Mahkotamu</h3>
+                    
+                    <!-- Name Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-1.5 uppercase tracking-wide">Nama Kamu:</label>
+                        <input type="text" id="crown-user-name" maxlength="15" placeholder="Tulis namamu disini..." value="Anak Hebat" class="w-full p-3 rounded-xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none font-bold" oninput="updateCrownText()">
+                    </div>
+
+                    <!-- Color Pickers -->
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-2 uppercase tracking-wide">Warna Mahkota:</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setCrownColor('#fbbf24', '#d97706')" class="w-full h-10 rounded-xl bg-amber-400 border-2 border-amber-500 transition-all focus:scale-105" title="Gold"></button>
+                            <button onclick="setCrownColor('#3b82f6', '#1d4ed8')" class="w-full h-10 rounded-xl bg-blue-500 border-2 border-blue-600 transition-all focus:scale-105" title="Blue"></button>
+                            <button onclick="setCrownColor('#ec4899', '#be185d')" class="w-full h-10 rounded-xl bg-pink-500 border-2 border-pink-600 transition-all focus:scale-105" title="Pink"></button>
+                            <button onclick="setCrownColor('#a855f7', '#7e22ce')" class="w-full h-10 rounded-xl bg-purple-500 border-2 border-purple-600 transition-all focus:scale-105" title="Purple"></button>
+                        </div>
+                    </div>
+
+                    <!-- Gem Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-2 uppercase tracking-wide">Pilih Permata Tengah:</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setCrownGem('💎')" class="text-xl p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100">💎</button>
+                            <button onclick="setCrownGem('⭐')" class="text-xl p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100">⭐</button>
+                            <button onclick="setCrownGem('❤️')" class="text-xl p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100">❤️</button>
+                            <button onclick="setCrownGem('🍀')" class="text-xl p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100">🍀</button>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Text Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-1.5 uppercase tracking-wide">Pilih Julukan Hebatmu:</label>
+                        <select id="crown-title-select" class="w-full p-3 rounded-xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none font-semibold text-sm" onchange="updateCrownTitle()">
+                            <option value="Sang Penjelajah Cerdas">Sang Penjelajah Cerdas 🗺️</option>
+                            <option value="Anak Hebat & Baik">Anak Hebat & Baik 🌟</option>
+                            <option value="Pembuat Kebahagiaan">Pembuat Kebahagiaan 😊</option>
+                            <option value="Penuh Bakat Istimewa">Penuh Bakat Istimewa 🎨</option>
+                            <option value="Juara Selamanya">Juara Selamanya 🏆</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Preview & Finish Card -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-6 card-shadow-green flex flex-col items-center justify-between text-center min-h-[380px]">
+                    <div class="w-full flex-grow flex flex-col items-center justify-center">
+                        <span class="text-xs font-bold text-emerald-700 block mb-4 uppercase tracking-wide">👑 Mahkota Kebanggaanmu</span>
+                        
+                        <!-- Interactive Live Custom Crown SVG Display -->
+                        <div class="w-full max-w-[260px] aspect-square relative mb-4">
+                            <svg id="live-crown-svg" viewBox="0 0 200 200" class="w-full h-full drop-shadow-lg">
+                                <!-- BG Aura -->
+                                <circle cx="100" cy="110" r="75" fill="#ffffff" opacity="0.8"/>
+                                <!-- Hair Backing -->
+                                <path d="M60,130 C40,90 160,90 140,130 Z" fill="#451a03"/>
+                                <!-- Faceless Kid wearing Crown (No eye, nose, mouth) -->
+                                <circle cx="100" cy="120" r="35" fill="#fde047"/>
+                                <!-- Ears -->
+                                <circle cx="62" cy="120" r="8" fill="#fde047"/>
+                                <circle cx="138" cy="120" r="8" fill="#fde047"/>
+                                <!-- Dynamic Crown Base -->
+                                <path id="svg-crown-body" d="M60,110 L75,80 L100,100 L125,80 L140,110 Z" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+                                <!-- Small Crown Ornaments -->
+                                <circle cx="75" cy="80" r="4" fill="#ef4444"/>
+                                <circle cx="125" cy="80" r="4" fill="#3b82f6"/>
+                                <!-- Dynamic Central Gem -->
+                                <text id="svg-crown-gem" x="100" y="103" font-size="14" text-anchor="middle" dominant-baseline="middle">💎</text>
+                                <!-- Dynamic Text Displayed inside / below kid -->
+                                <rect x="35" y="152" width="130" height="35" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+                                <text id="svg-kid-name" x="100" y="167" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Anak Hebat</text>
+                                <text id="svg-kid-title" x="100" y="180" font-size="7.5" font-weight="medium" fill="#047857" text-anchor="middle">Sang Penjelajah Cerdas</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="w-full">
+                        <button onclick="finishAdventure()" class="btn-bounce w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg border-b-4 border-emerald-700 transition-all flex items-center justify-center gap-2">
+                            <span>🎉 Pakai & Selesaikan!</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-8 flex justify-between w-full max-w-3xl">
+                <button onclick="changeSection('skills')" class="btn-bounce bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <span class="text-lg">⬅</span>
+                    <span>Kembali</span>
+                </button>
+                <button onclick="resetAdventure()" class="btn-bounce bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                    <span>Mulai Ulang 🔄</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white py-6 px-4 mt-12 border-t-4 border-emerald-500">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <h4 class="font-bold text-amber-400">💡 Panduan Pembelajaran (Experiential Learning)</h4>
+                <p class="text-xs text-slate-400 max-w-lg mt-1">
+                    Cocok untuk interaksi kolaboratif di kelas bersama Guru/Wali Kelas. Selesai bermain web ini, dorong siswa menunjukkan kemampuannya di kelas secara nyata, hargai kelebihan satu sama lain, dan bagikan apresiasi berupa mahkota "Aku Hebat".
+                </p>
+            </div>
+            <div class="text-center md:text-right text-xs text-slate-500">
+                <p>© 2026 Bahan Ajar "Aku Hebat dengan Caraku Sendiri"</p>
+                <p class="mt-1">Dibuat khusus untuk Pembelajaran Edukatif yang Menyenangkan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Web Audio API Synth Engine ---
+        let audioEnabled = true;
+        let audioContext = null;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Toggle Audio State
+        function toggleAudio() {
+            initAudio();
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audio-toggle');
+            const icon = document.getElementById('audio-icon');
+            if (audioEnabled) {
+                btn.className = "bg-emerald-100 hover:bg-emerald-200 text-emerald-700 p-2.5 rounded-full transition-all flex items-center justify-center";
+                icon.innerText = "🔊";
+                playBeep(600, 0.1);
+            } else {
+                btn.className = "bg-rose-100 hover:bg-rose-200 text-rose-700 p-2.5 rounded-full transition-all flex items-center justify-center";
+                icon.innerText = "🔇";
+            }
+        }
+
+        // Synthesize Beep Sound
+        function playBeep(freq = 440, duration = 0.1, type = "sine") {
+            if (!audioEnabled) return;
+            initAudio();
+            try {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+                
+                gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.start();
+                osc.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log("Audio play error", e);
+            }
+        }
+
+        // Play Success Chord
+        function playSuccessChord() {
+            if (!audioEnabled) return;
+            initAudio();
+            const now = audioContext.currentTime;
+            const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+            notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    playBeep(freq, 0.25, "triangle");
+                }, idx * 80);
+            });
+        }
+
+        // Synthesize Audience Applause Sound
+        function playClapSynth() {
+            if (!audioEnabled) return;
+            initAudio();
+            // Simulating small fast pops/claps
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const pitch = 300 + Math.random() * 400;
+                    playBeep(pitch, 0.05, "triangle");
+                }, i * (50 + Math.random() * 80));
+            }
+        }
+
+        // Play Cheer Sound
+        function playCheerSynth() {
+            if (!audioEnabled) return;
+            initAudio();
+            // High upward chime
+            const now = audioContext.currentTime;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    playBeep(600 + (i * 100), 0.15, "sine");
+                }, i * 60);
+            }
+        }
+
+        // --- Interactive Instrument Player for Icebreaking Song ---
+        let songInterval = null;
+        let songNotes = [
+            // Melody of Satu-Satu Aku Sayang Ibu
+            // C4, E4, G4, C5, etc.
+            {f: 261.63, d: 0.3}, {f: 329.63, d: 0.3}, {f: 392.00, d: 0.6}, // Sa-tu sa-tu
+            {f: 523.25, d: 0.3}, {f: 392.00, d: 0.3}, {f: 329.63, d: 0.6}, // a-ku he-bat
+            {f: 293.66, d: 0.3}, {f: 329.63, d: 0.3}, {f: 349.23, d: 0.6}, // Du-a du-a
+            {f: 392.00, d: 0.3}, {f: 293.66, d: 0.3}, {f: 261.63, d: 0.6}, // pu-nya ta-len-ta
+            {f: 329.63, d: 0.3}, {f: 349.23, d: 0.3}, {f: 392.00, d: 0.6}, // Ti-ga ti-ga
+            {f: 440.00, d: 0.3}, {f: 392.00, d: 0.3}, {f: 349.23, d: 0.6}, // har-gai te-man-ku
+            {f: 349.23, d: 0.3}, {f: 392.00, d: 0.3}, {f: 440.00, d: 0.3}, {f: 523.25, d: 0.3}, // Sa-tu du-a ti-ga
+            {f: 392.00, d: 0.3}, {f: 293.66, d: 0.3}, {f: 261.63, d: 0.8}  // pas-ti bi-sa!
+        ];
+        let currentNoteIndex = 0;
+
+        function playSong() {
+            initAudio();
+            stopSong(); // clear any running instances
+            
+            document.getElementById('record-ring').classList.remove('hidden');
+            document.getElementById('btn-play-song').classList.add('hidden');
+            document.getElementById('btn-stop-song').classList.remove('hidden');
+            document.getElementById('music-note-anim').className = "text-5xl animate-[bounce_0.5s_infinite]";
+            
+            currentNoteIndex = 0;
+            
+            function playNext() {
+                if (currentNoteIndex >= songNotes.length) {
+                    stopSong();
+                    return;
+                }
+                const note = songNotes[currentNoteIndex];
+                playBeep(note.f, note.d, "triangle");
+                
+                // visual bounce beat indicator
+                const lyricsDivs = document.querySelectorAll('#sec-icebreaker .space-y-4 > div');
+                const activeDiv = lyricsDivs[currentNoteIndex % lyricsDivs.length];
+                activeDiv.classList.add('bg-pink-200');
+                setTimeout(() => {
+                    activeDiv.classList.remove('bg-pink-200');
+                }, note.d * 1000);
+
+                currentNoteIndex++;
+                songInterval = setTimeout(playNext, note.d * 1000 + 100);
+            }
+            playNext();
+        }
+
+        function stopSong() {
+            if (songInterval) {
+                clearTimeout(songInterval);
+                songInterval = null;
+            }
+            document.getElementById('record-ring').classList.add('hidden');
+            document.getElementById('btn-play-song').classList.remove('hidden');
+            document.getElementById('btn-stop-song').classList.add('hidden');
+            document.getElementById('music-note-anim').className = "text-5xl animate-bounce";
+        }
+
+        // Trigger dynamic visual and auditory feedback based on lyrics selection
+        function triggerActionEffect(action) {
+            if (action === 'clap') {
+                playBeep(400, 0.05);
+                playBeep(500, 0.05);
+                confetti({ particleCount: 30, spread: 40, origin: { y: 0.7 } });
+            } else if (action === 'jump') {
+                playBeep(300, 0.1, 'sine');
+                playBeep(450, 0.15, 'sine');
+            } else if (action === 'smile') {
+                playSuccessChord();
+            } else if (action === 'cheer') {
+                playCheerSynth();
+                confetti({ particleCount: 60, spread: 80, origin: { y: 0.6 } });
+            }
+        }
+    </script>
+
+    <script>
+        // Active sections state
+        let currentSection = 'home';
+        
+        function changeSection(sectionId) {
+            playBeep(520, 0.08);
+            
+            // Hide all panels
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            });
+
+            // Show active panel
+            const targetSection = document.getElementById('sec-' + sectionId);
+            targetSection.classList.remove('hidden');
+            targetSection.classList.add('flex');
+
+            // Update Navigation Buttons Style
+            document.querySelectorAll('header div div button').forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-full transition-all text-slate-500 hover:bg-slate-200";
+            });
+            const activeNav = document.getElementById('nav-' + sectionId);
+            if (activeNav) {
+                activeNav.className = "px-3 py-1.5 rounded-full transition-all bg-emerald-500 text-white shadow-sm";
+            }
+
+            currentSection = sectionId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Stop icebreaker song if leaving that tab
+            if (sectionId !== 'icebreaker') {
+                stopSong();
+            }
+        }
+
+        function startAdventure() {
+            changeSection('icebreaker');
+            playSuccessChord();
+        }
+
+        function resetAdventure() {
+            if (confirm("Apakah kamu ingin memulai ulang petualangan mengenal potensi diri?")) {
+                localStorage.removeItem('child_potensi_story');
+                localStorage.removeItem('child_potensi_name');
+                document.getElementById('corner-user-story').value = '';
+                document.getElementById('crown-user-name').value = 'Anak Hebat';
+                document.getElementById('crown-title-select').value = 'Sang Penjelajah Cerdas';
+                updateCrownText();
+                updateCrownTitle();
+                changeSection('home');
+            }
+        }
+    </script>
+
+    <script>
+        // Object containing corner SVG illustrations (Faceless - strictly no eyes, mouth or nose)
+        const cornerSVGs = {
+            membaca: `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="45" fill="#dbeafe"/>
+                    <!-- Kid Reading sitting down -->
+                    <circle cx="50" cy="40" r="18" fill="#fed7aa"/> <!-- Faceless Head -->
+                    <!-- Hair -->
+                    <path d="M32,40 C32,20 68,20 68,40 C70,30 65,25 50,25 C35,25 30,30 32,40 Z" fill="#7c2d12"/>
+                    <!-- Shirt -->
+                    <path d="M35,65 C35,55 65,55 65,65 L75,85 L25,85 Z" fill="#2563eb"/>
+                    <!-- Book held open -->
+                    <path d="M35,68 L50,75 L65,68 L60,82 L50,85 L40,82 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                    <line x1="40" y1="72" x2="47" y2="76" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="40" y1="77" x2="47" y2="81" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="60" y1="72" x2="53" y2="76" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="60" y1="77" x2="53" y2="81" stroke="#94a3b8" stroke-width="1.5"/>
+                </svg>
+            `,
+            olahraga: `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="45" fill="#dbeafe"/>
+                    <!-- Faceless Runner/Kicker -->
+                    <circle cx="50" cy="35" r="15" fill="#fde047"/> <!-- Head -->
+                    <!-- Hair -->
+                    <path d="M35,35 C35,20 65,20 65,35 C65,25 55,22 50,22 C45,22 35,25 35,35 Z" fill="#1e1b4b"/>
+                    <!-- Action Torso -->
+                    <path d="M38,50 L62,50 L58,75 L42,75 Z" fill="#ef4444"/>
+                    <!-- Football -->
+                    <circle cx="68" cy="78" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M68,68 L73,73 L68,78 Z" fill="#1e293b"/>
+                    <path d="M68,78 L63,83 L68,88 Z" fill="#1e293b"/>
+                </svg>
+            `,
+            menggambar: `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="45" fill="#dbeafe"/>
+                    <!-- Faceless Artist -->
+                    <circle cx="48" cy="38" r="16" fill="#fed7aa"/> <!-- Head -->
+                    <!-- Hair -->
+                    <path d="M32,38 C32,22 64,22 64,38 Z" fill="#b45309"/>
+                    <path d="M35,55 L65,55 L60,80 L40,80 Z" fill="#10b981"/>
+                    <!-- Palette -->
+                    <path d="M62,68 C68,68 72,75 68,80 C62,85 55,80 58,72 Z" fill="#fef08a"/>
+                    <circle cx="62" cy="73" r="2.5" fill="#ef4444"/>
+                    <circle cx="66" cy="76" r="2.5" fill="#3b82f6"/>
+                    <circle cx="61" cy="79" r="2.5" fill="#10b981"/>
+                </svg>
+            `,
+            musik: `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="45" fill="#dbeafe"/>
+                    <!-- Faceless Singer/Guitarist -->
+                    <circle cx="50" cy="36" r="15" fill="#fbcfe8"/> <!-- Head -->
+                    <!-- Cute Ponytail Hair -->
+                    <path d="M35,36 C35,20 65,20 65,36 Z" fill="#4c1d95"/>
+                    <circle cx="32" cy="30" r="8" fill="#4c1d95"/> <!-- Bun left -->
+                    <circle cx="68" cy="30" r="8" fill="#4c1d95"/> <!-- Bun right -->
+                    <path d="M38,52 L62,52 L58,80 L42,80 Z" fill="#a855f7"/>
+                    <!-- Musical notes -->
+                    <text x="20" y="35" font-size="12" fill="#a855f7" font-weight="bold">🎵</text>
+                    <text x="75" y="45" font-size="10" fill="#ec4899" font-weight="bold">🎶</text>
+                </svg>
+            `,
+            bermain: `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="45" fill="#dbeafe"/>
+                    <!-- Faceless builder -->
+                    <circle cx="50" cy="38" r="15" fill="#fed7aa"/>
+                    <!-- Cap -->
+                    <path d="M35,32 C35,18 65,18 65,32 Z" fill="#f59e0b"/>
+                    <rect x="55" y="24" width="18" height="6" fill="#f59e0b" rx="2"/>
+                    <path d="M38,55 L62,55 L58,82 L42,82 Z" fill="#06b6d4"/>
+                    <!-- Toy blocks -->
+                    <rect x="35" y="75" width="12" height="10" fill="#ef4444" rx="1"/>
+                    <rect x="49" y="70" width="14" height="15" fill="#3b82f6" rx="1"/>
+                </svg>
+            `
+        };
+
+        const cornerDetails = {
+            membaca: {
+                title: "Sudut Membaca (Sang Detektif Pengetahuan) 📚",
+                desc: "Kamu suka berimajinasi dengan cerita seru, menambah pengetahuan dari buku, dan menjelajahi dunia lewat kata-kata. Ini adalah bakat berharga yang membuat pikiranmu luas dan kaya kosakata!"
+            },
+            olahraga: {
+                title: "Sudut Olahraga & Gerak (Energi Juara) ⚽",
+                desc: "Kamu senang bermain di luar ruangan, melompat bebas, lincah, dan memiliki energi fisik yang luar biasa. Fisikmu yang aktif ini melambangkan ketangkasan, jiwa kerja sama tim, dan tubuh yang sehat!"
+            },
+            menggambar: {
+                title: "Sudut Menggambar & Seni (Pelukis Mimpi) 🎨",
+                desc: "Warna-warna cerah selalu membuatmu gembira! Kamu senang mengekspresikan apa yang kamu lihat dan bayangkan ke dalam coretan warna indah. Bakat kreatif dan seni ini membuat dunia menjadi jauh lebih indah!"
+            },
+            musik: {
+                title: "Sudut Musik & Bernyanyi (Irama Jiwa) 🎵",
+                desc: "Suara senandung atau alunan alat musik membuat hatimu riang. Kamu peka terhadap melodi indah dan menikmati harmoni lagu. Potensimu di bidang audio sangat bagus untuk kecerdasan emosi dan ekspresimu!"
+            },
+            bermain: {
+                title: "Sudut Bermain Kreatif & Logika (Arsitek Cilik) 🧩",
+                desc: "Menyusun balok, Lego, atau memecahkan teka-teki logika adalah kehebatanmu. Kamu memiliki kemampuan visual-spasial yang luar biasa dalam mendesain bentuk-bentuk baru yang menakjubkan!"
+            }
+        };
+
+        function selectCorner(cornerKey) {
+            playBeep(480, 0.15);
+            
+            // Remove active border styles from all corners
+            document.querySelectorAll('#sec-corners button').forEach(btn => {
+                btn.className = "btn-bounce bg-white border-4 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-sm text-center";
+            });
+
+            // Highlight chosen corner button
+            const chosenBtn = document.getElementById('corner-' + cornerKey);
+            chosenBtn.className = "btn-bounce bg-blue-50 border-4 border-blue-500 rounded-2xl p-4 flex flex-col items-center transition-all duration-200 shadow-md text-center";
+
+            // Render Dynamic Detail Box
+            const detailBox = document.getElementById('corner-detail-box');
+            detailBox.classList.remove('hidden');
+
+            document.getElementById('corner-detail-title').innerText = cornerDetails[cornerKey].title;
+            document.getElementById('corner-detail-desc').innerText = cornerDetails[cornerKey].desc;
+            document.getElementById('corner-character-svg').innerHTML = cornerSVGs[cornerKey];
+
+            // Load saved story if exists
+            const savedStory = localStorage.getItem('child_potensi_story_' + cornerKey) || '';
+            document.getElementById('corner-user-story').value = savedStory;
+            document.getElementById('corner-user-story').dataset.activeCorner = cornerKey;
+        }
+
+        function saveCornerStory() {
+            const area = document.getElementById('corner-user-story');
+            const activeCorner = area.dataset.activeCorner;
+            if (activeCorner) {
+                localStorage.setItem('child_potensi_story_' + activeCorner, area.value);
+            }
+        }
+    </script>
+
+    <script>
+        const emotionData = {
+            senang: {
+                emoji: "😊",
+                title: "Aku Merasa Senang",
+                desc: "Hatiku terasa hangat, ringan, dan ingin tersenyum lebar! Perasaan senang adalah sinyal bahwa dirimu sedang nyaman, disayangi, atau baru saja berhasil mencapai sesuatu yang membanggakan.",
+                prompt: "Tantangan: Sebutkan atau ketuk di bawah, kapan terakhir kali kamu merasa SENANG?",
+                options: ["Saat main bersama teman", "Saat dipuji guru/orang tua", "Makan makanan kesukaanku", "Saat dibelikan mainan baru"]
+            },
+            sedih: {
+                emoji: "😢",
+                title: "Aku Merasa Sedih",
+                desc: "Hatiku terasa berat, sunyi, atau mungkin air mataku menetes. Ingat ya, merasa sedih adalah hal yang wajar bagi setiap anak hebat. Ungkapkan perasaanmu, menangislah jika perlu, karena setelah itu hatimu akan membaik.",
+                prompt: "Tantangan: Sebutkan atau ketuk di bawah, apa yang paling sering membuatmu SEDIH?",
+                options: ["Saat tidak sengaja merusak mainan", "Saat berjauhan dengan ayah/ibu", "Ketika bertengkar dengan teman", "Ketika terjatuh saat berlari"]
+            },
+            marah: {
+                emoji: "😡",
+                title: "Aku Merasa Marah",
+                desc: "Rasanya tubuhku panas, tanganku mengepal kencang, dan ingin berteriak. Marah itu emosi alami. Cara terbaik menenangkan kemarahanmu adalah dengan menarik napas dalam-dalam lalu diembuskan perlahan.",
+                prompt: "Tantangan: Bagikan caramu meredakan rasa MARAH jika terjadi hal menyebalkan:",
+                options: ["Tarik napas dalam 3 kali", "Diam sejenak / memeluk boneka", "Bercerita langsung ke ibu/guru", "Menggambar coretan di kertas"]
+            },
+            terkejut: {
+                emoji: "😲",
+                title: "Aku Merasa Terkejut",
+                desc: "Mataku terbuka lebar, mulutku membentuk huruf O, dan jantungku berdebar kencang secara tiba-tiba! Ini terjadi saat ada kejutan manis atau sesuatu yang tidak terduga terjadi.",
+                prompt: "Tantangan: Ketuk hal tidak terduga yang pernah membuatmu sangat TERKEJUT:",
+                options: ["Mendapat hadiah kejutan ulang tahun", "Mendengar suara balon meletus", "Melihat trik sulap lucu", "Ada hewan tiba-tiba melompat"]
+            }
+        };
+
+        function selectEmotion(emotionKey) {
+            // Play specific visual-emotional pitch
+            let pitch = 500;
+            if (emotionKey === 'senang') pitch = 650;
+            if (emotionKey === 'sedih') pitch = 350;
+            if (emotionKey === 'marah') pitch = 250;
+            if (emotionKey === 'terkejut') pitch = 800;
+            playBeep(pitch, 0.2);
+
+            // Highlight selected card
+            document.querySelectorAll('#sec-emotions .grid > button').forEach(card => {
+                card.className = "btn-bounce bg-white border-4 border-slate-200 rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-sm";
+            });
+
+            const selectedCard = document.getElementById('card-' + emotionKey);
+            let borderTheme = 'border-amber-400 bg-amber-50';
+            if (emotionKey === 'sedih') borderTheme = 'border-blue-400 bg-blue-50';
+            if (emotionKey === 'marah') borderTheme = 'border-rose-400 bg-rose-50';
+            if (emotionKey === 'terkejut') borderTheme = 'border-purple-400 bg-purple-50';
+
+            selectedCard.className = `btn-bounce border-4 ${borderTheme} rounded-3xl p-5 flex flex-col items-center transition-all duration-200 shadow-md scale-105`;
+
+            // Display interactions board
+            const board = document.getElementById('emotion-interaction-board');
+            board.classList.remove('hidden');
+
+            const data = emotionData[emotionKey];
+            document.getElementById('emotion-emoji').innerText = data.emoji;
+            document.getElementById('emotion-title').innerText = data.title;
+            document.getElementById('emotion-desc').innerText = data.desc;
+            document.getElementById('emotion-prompt').innerText = data.prompt;
+
+            // Load quick options dynamically
+            const optContainer = document.getElementById('emotion-quick-options');
+            optContainer.innerHTML = '';
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "p-3 rounded-xl bg-white border border-slate-200 hover:border-amber-500 font-medium transition-all text-left flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span> <span class="opacity-0 hover:opacity-100 text-amber-500">✨</span>`;
+                btn.onclick = () => {
+                    playSuccessChord();
+                    confetti({ particleCount: 20, spread: 30, origin: { y: 0.75 } });
+                    // Custom micro modal or animation
+                    btn.classList.add('bg-amber-100', 'border-amber-400');
+                    setTimeout(() => btn.classList.remove('bg-amber-100', 'border-amber-400'), 1500);
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+    </script>
+
+    <script>
+        const skillAssets = {
+            sing: {
+                title: "Penyanyi Cilik Berbakat!",
+                desc: "Aku senang berekspresi lewat lagu. Suaraku menyebarkan kebahagiaan untuk semua pendengar!",
+                svg: `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#f3e8ff"/>
+                        <circle cx="50" cy="40" r="16" fill="#fed7aa"/> <!-- Faceless Head -->
+                        <path d="M34,40 C34,22 66,22 66,40 Z" fill="#b45309"/> <!-- Cute brown hair -->
+                        <!-- Microphone -->
+                        <rect x="47" y="62" width="6" height="22" fill="#475569" rx="2"/>
+                        <circle cx="50" cy="58" r="8" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+                        <!-- Musical Notes floating -->
+                        <text x="25" y="42" font-size="10" fill="#a855f7">🎵</text>
+                        <text x="70" y="32" font-size="12" fill="#ec4899">🎶</text>
+                    </svg>
+                `
+            },
+            draw: {
+                title: "Pelukis Hebat Masa Depan!",
+                desc: "Aku terampil menuangkan warna dan keindahan ke kertas polos. Imajinasi seniku luar biasa!",
+                svg: `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#f3e8ff"/>
+                        <circle cx="50" cy="38" r="16" fill="#fed7aa"/>
+                        <!-- Artist Beret Hat -->
+                        <path d="M32,32 C35,18 65,18 68,32 Z" fill="#ec4899"/>
+                        <!-- Canvas stand -->
+                        <rect x="35" y="55" width="30" height="30" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" rx="2"/>
+                        <!-- Cute painted heart on canvas -->
+                        <path d="M50,75 C50,75 40,68 40,62 C40,58 45,56 50,60 C55,56 60,58 60,62 C60,68 50,75 50,75 Z" fill="#ef4444"/>
+                    </svg>
+                `
+            },
+            math: {
+                title: "Pemecah Solusi Hebat!",
+                desc: "Aku teliti berpikir, suka menyusun puzzle logika, dan senang belajar sains dan matematika cilik!",
+                svg: `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#f3e8ff"/>
+                        <circle cx="50" cy="38" r="15" fill="#fde047"/>
+                        <!-- Dark Neat Hair -->
+                        <path d="M35,38 C35,22 65,22 65,38 Z" fill="#1e1b4b"/>
+                        <!-- Puzzle piece or math symbol -->
+                        <rect x="35" y="62" width="30" height="22" fill="#10b981" rx="4"/>
+                        <text x="50" y="78" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">1 + 2 = 3</text>
+                    </svg>
+                `
+            },
+            jump: {
+                title: "Anak Tangkas Berenergi!",
+                desc: "Aku memiliki motorik kasar yang hebat, suka melakukan lompatan seru, lari kencang, dan sangat sportif!",
+                svg: `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#f3e8ff"/>
+                        <circle cx="50" cy="34" r="14" fill="#fed7aa"/>
+                        <!-- Spiky hair -->
+                        <path d="M35,30 L40,24 L48,28 L55,22 L62,28 L66,24 L65,34 Z" fill="#1e293b"/>
+                        <!-- Jumping body -->
+                        <path d="M40,48 L60,48 L65,72 L55,72 L50,56 L45,72 L35,72 Z" fill="#f59e0b"/>
+                        <!-- Wind trails -->
+                        <line x1="15" y1="50" x2="25" y2="50" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="18" y1="60" x2="28" y2="60" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `
+            },
+            story: {
+                title: "Penutur Cerita Menawan!",
+                desc: "Aku berbakat dalam berkomunikasi, pandai merangkai kata dan berbagi dongeng menakjubkan bagi teman!",
+                svg: `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="45" fill="#f3e8ff"/>
+                        <circle cx="50" cy="38" r="16" fill="#fed7aa"/>
+                        <!-- Bun Hair style -->
+                        <path d="M34,38 C34,22 66,22 66,38 Z" fill="#78350f"/>
+                        <circle cx="50" cy="20" r="8" fill="#78350f"/> <!-- Hair top bun -->
+                        <!-- Dialogue bubble -->
+                        <path d="M30,60 C30,50 70,50 70,60 C70,70 50,70 45,78 C45,74 30,70 30,60 Z" fill="#ffffff" stroke="#a855f7" stroke-width="2"/>
+                        <text x="50" y="64" font-size="10" font-weight="bold" fill="#7e22ce" text-anchor="middle">Halo! 🗣️</text>
+                    </svg>
+                `
+            }
+        };
+
+        let applauseCounts = 0;
+
+        function selectSkill(skillKey) {
+            playBeep(550, 0.12);
+
+            // Reset list styles
+            document.querySelectorAll('#sec-skills .space-y-3 > button').forEach(btn => {
+                btn.className = "btn-bounce w-full bg-white border-2 border-slate-200 hover:border-purple-400 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left";
+            });
+
+            // Highlight selected
+            const activeBtn = document.getElementById('btn-skill-' + skillKey);
+            activeBtn.className = "btn-bounce w-full bg-purple-100 border-2 border-purple-500 p-3.5 rounded-2xl flex items-center gap-4 transition-all text-left shadow-sm";
+
+            // Update display area
+            const data = skillAssets[skillKey];
+            document.getElementById('skill-showcase-title').innerText = data.title;
+            document.getElementById('skill-showcase-desc').innerText = data.desc;
+            document.getElementById('skill-showcase-svg').innerHTML = data.svg;
+
+            // Enable Clapping Button
+            const clapBtn = document.getElementById('btn-applause');
+            clapBtn.disabled = false;
+            clapBtn.className = "btn-bounce w-full bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-500 hover:to-yellow-400 text-amber-950 font-extrabold py-3.5 px-6 rounded-2xl border-2 border-amber-300 shadow-md flex items-center justify-center gap-2 cursor-pointer";
+        }
+
+        function triggerApplause() {
+            applauseCounts++;
+            document.getElementById('applause-count').innerText = applauseCounts;
+            
+            // Audio synthesizer applause
+            playClapSynth();
+            
+            // Confetti burst
+            confetti({
+                particleCount: 50,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0.1, y: 0.8 }
+            });
+            confetti({
+                particleCount: 50,
+                angle: 120,
+                spread: 55,
+                origin: { x: 0.9, y: 0.8 }
+            });
+
+            // Bounce count animation
+            const counter = document.getElementById('applause-counter-container');
+            counter.classList.add('scale-110', 'text-emerald-600');
+            setTimeout(() => {
+                counter.classList.remove('scale-110', 'text-emerald-600');
+            }, 300);
+        }
+    </script>
+
+    <script>
+        let currentCrownColor = '#fbbf24';
+        let currentCrownStroke = '#d97706';
+        let currentCrownGem = '💎';
+
+        function updateCrownText() {
+            const val = document.getElementById('crown-user-name').value || 'Anak Hebat';
+            document.getElementById('svg-kid-name').textContent = val;
+            localStorage.setItem('child_potensi_name', val);
+        }
+
+        function updateCrownTitle() {
+            const selectVal = document.getElementById('crown-title-select').value;
+            document.getElementById('svg-kid-title').textContent = selectVal;
+        }
+
+        function setCrownColor(color, stroke) {
+            playBeep(640, 0.1);
+            currentCrownColor = color;
+            currentCrownStroke = stroke;
+            document.getElementById('svg-crown-body').setAttribute('fill', color);
+            document.getElementById('svg-crown-body').setAttribute('stroke', stroke);
+        }
+
+        function setCrownGem(gemSymbol) {
+            playBeep(720, 0.1);
+            currentCrownGem = gemSymbol;
+            document.getElementById('svg-crown-gem').textContent = gemSymbol;
+        }
+
+        function finishAdventure() {
+            playCheerSynth();
+            
+            // Grand Confetti Rain
+            var end = Date.now() + (3 * 1000);
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Custom congratulatory pop up instead of alert()
+            const name = document.getElementById('crown-user-name').value || 'Anak Hebat';
+            const title = document.getElementById('crown-title-select').value;
+            
+            const overlay = document.createElement('div');
+            overlay.className = "fixed inset-0 bg-slate-900/70 z-50 flex items-center justify-center p-4 animate-fade-in";
+            overlay.innerHTML = `
+                <div class="bg-white border-4 border-emerald-400 rounded-3xl p-6 md:p-8 max-w-md w-full text-center relative shadow-2xl">
+                    <span class="text-6xl block mb-4">👑</span>
+                    <h3 class="text-2xl font-black text-emerald-600 mb-2">Selamat, ${name}!</h3>
+                    <p class="font-bold text-slate-700 text-lg mb-4">Kamu resmi dinobatkan sebagai:</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 py-3 px-6 rounded-2xl inline-block font-extrabold text-emerald-800 text-lg mb-6 shadow-sm">
+                        "${title}"
+                    </div>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Ingatlah selalu bahwa kamu istimewa, unik, dan memiliki kehebatan dengan caramu sendiri. Jadilah anak hebat yang baik hati dan selalu hargai kemampuan teman-temanmu ya! 🍀
+                    </p>
+                    <button id="btn-close-modal" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-2xl transition-all border-b-4 border-emerald-700">
+                        Siap, Aku Anak Hebat! 🌟
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            document.getElementById('btn-close-modal').onclick = () => {
+                playBeep(400, 0.1);
+                overlay.remove();
+            };
+        }
+
+        // Initialize saved settings on page load
+        window.onload = function () {
+            // Restore name if any
+            const savedName = localStorage.getItem('child_potensi_name');
+            if (savedName) {
+                document.getElementById('crown-user-name').value = savedName;
+                updateCrownText();
+            }
+            updateCrownTitle();
+            
+            // Set default view to home page
+            changeSection('home');
+        }
+    </script>
+</body>
+</html>
